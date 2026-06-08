@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{REPORT_TITLE}}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f1e7;
+      --paper-strong: #fffaf0;
+      --ink: #241c15;
+      --muted: #72675c;
+      --line: #d8c6aa;
+      --accent: #9f3a22;
+      --accent-2: #7a5a24;
+      --good: #236246;
+      --warn: #9a6418;
+      --risk: #9f2d2d;
+      --shadow: 0 18px 48px rgba(56, 38, 20, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(159, 58, 34, 0.06), transparent 320px),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      line-height: 1.75;
+    }
+
+    .report-shell {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    .section,
+    .summary-card {
+      background: rgba(255, 250, 240, 0.86);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 34px;
+      border-radius: 6px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 54px);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 26px;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 19px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .meta-grid,
+    .pillar-grid,
+    .summary-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 24px;
+    }
+
+    .meta-item,
+    .pillar,
+    .summary-card {
+      padding: 14px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .value {
+      display: block;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 28px;
+      border-radius: 6px;
+    }
+
+    .pillar-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pillar {
+      text-align: center;
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--accent);
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .summary-card {
+      box-shadow: none;
+    }
+
+    .score {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .score.good { color: var(--good); }
+    .score.warn { color: var(--warn); }
+    .score.risk { color: var(--risk); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.36);
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--accent-2);
+      background: rgba(122, 90, 36, 0.08);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .note,
+    .disclaimer {
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: rgba(159, 58, 34, 0.07);
+      color: #3b2c20;
+    }
+
+    .disclaimer {
+      border-left-color: var(--warn);
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    @media (max-width: 720px) {
+      .report-shell {
+        width: min(100% - 20px, 960px);
+        padding-top: 10px;
+      }
+
+      .hero,
+      .section {
+        padding: 20px;
+      }
+
+      .meta-grid,
+      .pillar-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .report-shell {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .section,
+      .summary-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="report-shell">
+    <header class="hero">
+      <p class="eyebrow">BAZI & ZIWEI REPORT</p>
+      <h1>{{REPORT_TITLE}}</h1>
+      <p class="subtitle">{{REPORT_SUBTITLE}}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="label">姓名</span><span class="value">{{NAME}}</span></div>
+        <div class="meta-item"><span class="label">性别</span><span class="value">{{GENDER}}</span></div>
+        <div class="meta-item"><span class="label">出生时间</span><span class="value">{{BIRTH_TIME}}</span></div>
+        <div class="meta-item"><span class="label">出生地</span><span class="value">{{BIRTH_PLACE}}</span></div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>免责声明</h2>
+      <div class="disclaimer">{{DISCLAIMER}}</div>
+    </section>
+
+    <section class="section">
+      <h2>基础排盘</h2>
+      <p class="note">{{SOLAR_TIME_NOTE}}</p>
+      <div class="pillar-grid">
+        <div class="pillar"><span class="label">年柱</span><strong>{{YEAR_PILLAR}}</strong><span>{{YEAR_DETAIL}}</span></div>
+        <div class="pillar"><span class="label">月柱</span><strong>{{MONTH_PILLAR}}</strong><span>{{MONTH_DETAIL}}</span></div>
+        <div class="pillar"><span class="label">日柱</span><strong>{{DAY_PILLAR}}</strong><span>{{DAY_DETAIL}}</span></div>
+        <div class="pillar"><span class="label">时柱</span><strong>{{HOUR_PILLAR}}</strong><span>{{HOUR_DETAIL}}</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>核心结论</h2>
+      <div class="summary-grid">
+        <div class="summary-card"><span class="score good">日主</span><h3>{{DAY_MASTER_TITLE}}</h3><p>{{DAY_MASTER_TEXT}}</p></div>
+        <div class="summary-card"><span class="score warn">用神</span><h3>{{YONGSHEN_TITLE}}</h3><p>{{YONGSHEN_TEXT}}</p></div>
+        <div class="summary-card"><span class="score risk">提醒</span><h3>{{RISK_TITLE}}</h3><p>{{RISK_TEXT}}</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>五行结构</h2>
+      {{FIVE_ELEMENTS_HTML}}
+    </section>
+
+    <section class="section">
+      <h2>大运与流年</h2>
+      <div class="table-wrap">
+        {{LUCK_TABLE_HTML}}
+      </div>
+      {{CURRENT_LUCK_HTML}}
+    </section>
+
+    <section class="section">
+      <h2>四家方法对照</h2>
+      <div class="table-wrap">
+        {{FOUR_SCHOOLS_TABLE_HTML}}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>综合建议</h2>
+      {{ADVICE_HTML}}
+    </section>
+
+    <section class="section">
+      <h2>不确定点与验证锚点</h2>
+      {{UNCERTAINTY_HTML}}
+    </section>
+  </main>
+</body>
+</html>

@@ -11,6 +11,7 @@
 - 用徐乐吾、梁湘润、袁树珊、韦千里四家方法做交叉判断
 - 做紫微斗数基础分析，并与八字结论互相验证
 - 辅助查阅随包方法论笔记和可选古籍资料
+- 生成单文件 HTML 命理报告，适合浏览器查看和打印
 
 ## 安装
 
@@ -56,6 +57,10 @@ $bazi-ziwei-mingli-cn 戊土日主生在申月，调候用神怎么取？请对�
 /bazi-ziwei-mingli-cn 帮我看 2026 年流年和每个月的节奏，标出不确定点。
 ```
 
+```text
+/bazi-ziwei-mingli-cn 为这个命盘生成一份美化版 HTML 报告，保存为 bazi-report.html。
+```
+
 不同 Agent 的显式调用格式略有差异：Claude Code 通常使用 `/bazi-ziwei-mingli-cn`，Codex/OpenAI Agents 风格通常可使用 `$bazi-ziwei-mingli-cn`。不确定时直接写“使用 bazi-ziwei-mingli-cn 这个 Skill”也可以。
 
 ## 目录结构
@@ -68,8 +73,12 @@ $bazi-ziwei-mingli-cn 戊土日主生在申月，调候用神怎么取？请对�
 ├── LICENSE
 ├── setup.sh
 ├── setup.bat
+├── assets/
+│   └── html-report-template.html
 ├── agents/
 │   └── openai.yaml
+├── references/
+│   └── html-report.md
 └── core/
     ├── methodology.md
     ├── epistemology.md
