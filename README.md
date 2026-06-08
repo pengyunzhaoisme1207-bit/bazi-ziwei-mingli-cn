@@ -45,16 +45,18 @@ setup.bat
 ## 使用示例
 
 ```text
-使用 $bazi-ziwei-mingli-cn，帮我排八字：公历 1990 年 5 月 15 日上午 10 点，男，北京。
+/bazi-ziwei-mingli-cn 帮我排八字：公历 1990 年 5 月 15 日上午 10 点，男，北京。
 ```
 
 ```text
-使用 $bazi-ziwei-mingli-cn，戊土日主生在申月，调候用神怎么取？请对照徐乐吾和梁湘润。
+$bazi-ziwei-mingli-cn 戊土日主生在申月，调候用神怎么取？请对照徐乐吾和梁湘润。
 ```
 
 ```text
-使用 $bazi-ziwei-mingli-cn，帮我看 2026 年流年和每个月的节奏，标出不确定点。
+/bazi-ziwei-mingli-cn 帮我看 2026 年流年和每个月的节奏，标出不确定点。
 ```
+
+不同 Agent 的显式调用格式略有差异：Claude Code 通常使用 `/bazi-ziwei-mingli-cn`，Codex/OpenAI Agents 风格通常可使用 `$bazi-ziwei-mingli-cn`。不确定时直接写“使用 bazi-ziwei-mingli-cn 这个 Skill”也可以。
 
 ## 目录结构
 

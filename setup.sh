@@ -70,4 +70,5 @@ done
 
 echo
 echo "完成。请重启对应 Agent，然后输入："
-echo "  使用 \$bazi-ziwei-mingli-cn，帮我排八字：公历 1990 年 5 月 15 日上午 10 点，男，北京。"
+echo "  /bazi-ziwei-mingli-cn 帮我排八字：公历 1990 年 5 月 15 日上午 10 点，男，北京。"
+echo "  或：\$bazi-ziwei-mingli-cn 帮我排八字：公历 1990 年 5 月 15 日上午 10 点，男，北京。"
