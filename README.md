@@ -19,7 +19,7 @@
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/<your-name>/bazi-ziwei-mingli-cn.git
+git clone https://github.com/pengyunzhaoisme1207-bit/bazi-ziwei-mingli-cn.git
 cd bazi-ziwei-mingli-cn
 bash setup.sh
 ```
@@ -27,7 +27,7 @@ bash setup.sh
 ### Windows
 
 ```cmd
-git clone https://github.com/<your-name>/bazi-ziwei-mingli-cn.git
+git clone https://github.com/pengyunzhaoisme1207-bit/bazi-ziwei-mingli-cn.git
 cd bazi-ziwei-mingli-cn
 setup.bat
 ```
