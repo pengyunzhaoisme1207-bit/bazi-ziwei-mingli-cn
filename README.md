@@ -2,7 +2,7 @@
 
 面向 Claude Code、Codex、opencode、Hermes、OpenClaw 等 Agent 的中文命理 Skill。
 
-它把八字十五步分析、四家方法对照、紫微斗数交叉验证、命理伦理边界整理成一个可安装的 `SKILL.md` 指令包。默认仓库保持轻量，不捆绑大体积古籍全文和私有知识库。
+它把八字十五步分析、四家方法对照、紫微斗数交叉验证、命理伦理边界和 HTML 深度报告整理成一个可安装的 `SKILL.md` 指令包。默认仓库保持轻量，不捆绑大体积古籍全文和私有知识库；如果你另外放入 `books/`、`cases/` 或知识图谱资料包，Skill 会按深度报告模式强制检索使用。
 
 ## 能做什么
 
@@ -11,6 +11,7 @@
 - 用徐乐吾、梁湘润、袁树珊、韦千里四家方法做交叉判断
 - 做紫微斗数基础分析，并与八字结论互相验证
 - 辅助查阅随包方法论笔记和可选古籍资料
+- 生成 15 章付费级深度报告
 - 生成单文件 HTML 命理报告，适合浏览器查看和打印
 
 ## 安装
@@ -78,6 +79,8 @@ $bazi-ziwei-mingli-cn 戊土日主生在申月，调候用神怎么取？请对�
 ├── agents/
 │   └── openai.yaml
 ├── references/
+│   ├── deep-report.md
+│   ├── knowledge-pack.md
 │   └── html-report.md
 └── core/
     ├── methodology.md
@@ -99,7 +102,7 @@ $bazi-ziwei-mingli-cn 戊土日主生在申月，调候用神怎么取？请对�
 - LightRAG 或 Obsidian 私有知识图谱
 - 任何 API key、私有配置或用户命盘数据
 
-如果你拥有合法可分发的公共领域资料，可以在本目录下自行增加：
+如果你拥有合法可分发的公共领域资料，或只在本地自用，可以在本目录下自行增加或用 symlink 挂载：
 
 ```text
 books/
@@ -109,6 +112,8 @@ books/
 ```
 
 `SKILL.md` 会在存在 `books/` 时提示 Agent 优先检索原典；不存在时会使用 `core/` 方法论笔记并说明未查原典全文。
+
+更完整的知识包结构见 `references/knowledge-pack.md`。
 
 ## 免责声明
 

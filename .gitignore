@@ -12,3 +12,4 @@ node_modules/
 !.env.example
 .spec-workflow/
 ruvector.db
+examples/
