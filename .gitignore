@@ -13,3 +13,5 @@ node_modules/
 .spec-workflow/
 ruvector.db
 examples/
+
+dist/
