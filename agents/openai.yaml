@@ -1,0 +1,8 @@
+interface:
+  display_name: "中文八字命理"
+  short_description: "八字四家方法与紫微斗数分析"
+  brand_color: "#7C2D12"
+  default_prompt: "使用 $bazi-ziwei-mingli-cn，帮我用中文严谨分析一个八字或命理问题。"
+
+policy:
+  allow_implicit_invocation: true

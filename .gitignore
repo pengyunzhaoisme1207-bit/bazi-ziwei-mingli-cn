@@ -1,0 +1,12 @@
+.DS_Store
+books/
+lightrag/
+*.zip
+*.tar.gz
+*.pdf
+*.epub
+*.azw3
+node_modules/
+.env
+.env.*
+!.env.example
